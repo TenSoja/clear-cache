@@ -7,6 +7,7 @@ const defaultSettings = {
   customKey: "F9",
   currentTabOnly: false,
   debug: false,
+  notifySuccess: false,
   lastMigrationVersion: ""
 };
 
@@ -84,6 +85,10 @@ function checkStoredSettings(storedSettings) {
   }
   if (typeof correctedSettings.debug !== 'boolean') {
     correctedSettings.debug = defaultSettings.debug;
+    needsUpdate = true;
+  }
+  if (typeof correctedSettings.notifySuccess !== 'boolean') {
+    correctedSettings.notifySuccess = defaultSettings.notifySuccess;
     needsUpdate = true;
   }
   if (typeof correctedSettings.lastMigrationVersion !== 'string') {
@@ -173,19 +178,39 @@ function reportFailure(storedSettings, error, fallbackMessage) {
   return showNotification(storedSettings, message);
 }
 
-function setBadgeWarning() {
-  if (browser.browserAction && browser.browserAction.setBadgeText) {
-    browser.browserAction.setBadgeText({ text: "!" }).catch(onError);
-    browser.browserAction.setBadgeBackgroundColor({ color: "#d9534f" }).catch(onError);
-    setTimeout(() => {
-      browser.browserAction.setBadgeText({ text: "" }).catch(onError);
-    }, 6000);
+// Um único timer para o badge, para que um "!" ou "✓" novo não seja apagado
+// pelo timer de um badge anterior
+let badgeTimer = null;
+
+function showBadge(text, color, duration) {
+  if (!browser.browserAction || !browser.browserAction.setBadgeText) {
+    return;
   }
+  clearTimeout(badgeTimer);
+  browser.browserAction.setBadgeText({ text }).catch(onError);
+  browser.browserAction.setBadgeBackgroundColor({ color }).catch(onError);
+  badgeTimer = setTimeout(() => {
+    badgeTimer = null;
+    browser.browserAction.setBadgeText({ text: "" }).catch(onError);
+  }, duration);
 }
 
-function clearBadge() {
-  if (browser.browserAction && browser.browserAction.setBadgeText) {
-    browser.browserAction.setBadgeText({ text: "" }).catch(onError);
+function setBadgeWarning() {
+  showBadge("!", "#d9534f", 6000);
+}
+
+function setBadgeSuccess() {
+  showBadge("✓", "#2e7d32", 2500);
+}
+
+// Sinal de sucesso: "✓" rápido no ícone e, se o usuário pediu, uma notificação (issue #39)
+function reportSuccess(storedSettings) {
+  setBadgeSuccess();
+  if (storedSettings && storedSettings.notifySuccess === true) {
+    showNotification(
+      storedSettings,
+      browser.i18n.getMessage("notificationContent") || "The cache has been successfully cleared."
+    );
   }
 }
 
@@ -197,6 +222,7 @@ function clearCache(storedSettings) {
   logDebug(storedSettings, "clearCache start", {
     reload,
     notification,
+    notifySuccess: storedSettings.notifySuccess,
     timePeriod,
     currentTabOnly,
     dataTypes: storedSettings.dataTypes
@@ -250,7 +276,7 @@ function clearCache(storedSettings) {
 
   function onCleared(tabMessage = "") {
     logDebug(storedSettings, "cleared", { tabMessage });
-    clearBadge();
+    reportSuccess(storedSettings);
     if (reload) {
       browser.tabs.reload().catch(onError);
     }
@@ -464,7 +490,7 @@ function clearCacheAndReload(storedSettings) {
 
   function onCleared(tabMessage = "") {
     logDebug(storedSettings, "clearCacheAndReload cleared", { tabMessage });
-    clearBadge();
+    reportSuccess(storedSettings);
     browser.tabs.reload().catch(onError);
   }
 

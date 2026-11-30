@@ -42,6 +42,10 @@
     "message": "Zobrazovat oznámení o chybách",
     "description": "Možnost zobrazit oznámení o chybách a varováních."
   },
+  "notifySuccessOption": {
+    "message": "Oznámit i úspěšné vyčištění",
+    "description": "Možnost zobrazit oznámení i po úspěšném vyčištění."
+  },
 
   "debugOption": {
     "message": "Povolit ladicí logy",

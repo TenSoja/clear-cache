@@ -43,6 +43,10 @@
     "message": "Show failure notifications",
     "description": "Option to enable or disable failure and warning notifications."
   },
+  "notifySuccessOption": {
+    "message": "Also notify when clearing succeeds",
+    "description": "Option to also show a notification after a successful clear."
+  },
 
   "debugOption": {
     "message": "Enable debug logs",

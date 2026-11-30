@@ -2,10 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [4.11] - 2026-11-30
+
+### ✨ Added
+- **Success badge**: A green `✓` now flashes on the toolbar icon for a moment after a successful clear, so it is clear the click worked even with notifications off.
+- **Success notification option**: New "Also notify when clearing succeeds" option (off by default) brings back the "cache cleared" notification for those who want it ([#39](https://github.com/TenSoja/clear-cache/issues/39)).
 
 ### 🐛 Fixed
 - **Site data only cookies**: Cookies stored for the parent domain (e.g. `.example.com` while on `www.example.com`) are now cleared too, so logins kept there no longer survive ([#38](https://github.com/TenSoja/clear-cache/issues/38)). Other data types still target only the tab's hostname.
+- **i18n**: Error messages now use the current "Site data only" option name in every language ([#40](https://github.com/TenSoja/clear-cache/pull/40), [#41](https://github.com/TenSoja/clear-cache/pull/41)).
 
 ## [4.10] - 2026-08-19
 
