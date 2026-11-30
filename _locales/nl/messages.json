@@ -42,6 +42,10 @@
     "message": "Toon foutmeldingen",
     "description": "De optie om fout- en waarschuwingsmeldingen te tonen."
   },
+  "notifySuccessOption": {
+    "message": "Ook melden als het wissen gelukt is",
+    "description": "Optie om ook een melding te tonen na succesvol wissen."
+  },
 
   "debugOption": {
     "message": "Debuglogs inschakelen",

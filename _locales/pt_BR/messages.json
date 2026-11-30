@@ -43,6 +43,10 @@
     "message": "Mostrar notificações de falha",
     "description": "Opção para mostrar notificações de falhas e avisos."
   },
+  "notifySuccessOption": {
+    "message": "Também notificar quando a limpeza der certo",
+    "description": "Opção para mostrar também uma notificação após uma limpeza bem-sucedida."
+  },
 
   "debugOption": {
     "message": "Ativar logs de debug",

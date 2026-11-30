@@ -35,6 +35,10 @@
     "message": "顯示失敗通知",
     "description": "啟用或停用失敗與警告通知的選項。"
   },
+  "notifySuccessOption": {
+    "message": "清除成功時也顯示通知",
+    "description": "在成功清除後也顯示通知的選項。"
+  },
 
   "debugOption": {
     "message": "啟用除錯日誌",

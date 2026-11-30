@@ -1,6 +1,7 @@
 const DEFAULT_SETTINGS = {
   reload: true,
   notification: true,
+  notifySuccess: false,
   dataTypes: ["cache"],
   timePeriod: "all",
   currentTabOnly: false,
@@ -64,6 +65,7 @@ function storeSettings() {
     dataTypes: getTypes(),
     reload: document.querySelector("#reload").checked,
     notification: document.querySelector("#notification").checked,
+    notifySuccess: document.querySelector("#notifySuccess").checked,
     timePeriod: document.querySelector('input[name="timePeriod"]:checked')?.value || "all",
     currentTabOnly: document.querySelector("#currentTabOnly").checked,
     debug: document.querySelector("#debug").checked
@@ -99,6 +101,7 @@ function updateUI(restoredSettings) {
 
   document.querySelector("#reload").checked = restoredSettings.reload !== false;
   document.querySelector("#notification").checked = restoredSettings.notification !== false;
+  document.querySelector("#notifySuccess").checked = restoredSettings.notifySuccess === true;
   document.querySelector("#currentTabOnly").checked = restoredSettings.currentTabOnly === true;
   document.querySelector("#debug").checked = restoredSettings.debug === true;
 
