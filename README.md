@@ -8,7 +8,7 @@
 <p align="center">Clear browser cache with a single click or F9 key.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Firefox-v4.10-orange?logo=firefox-browser" alt="Firefox v4.10" />
+  <img src="https://img.shields.io/badge/Firefox-v4.11-orange?logo=firefox-browser" alt="Firefox v4.11" />
   <img src="https://img.shields.io/github/license/TenSoja/clear-cache" alt="License" />
   <img src="https://img.shields.io/badge/Firefox-58k%20users-orange?logo=firefox-browser" alt="Firefox Users" />
   <img src="https://img.shields.io/badge/Rating-4.4%2F5-green?logo=mozilla" alt="Rating" />
@@ -21,14 +21,24 @@
 
 ---
 
-## 🆕 What's New in v4.10
+## 🆕 What's New in v4.11
+
+### ✅ Visible Success
+- **Success badge** - A green `✓` flashes on the toolbar icon after a successful clear, so you know the click worked.
+- **Optional success notification** - Turn on "Also notify when clearing succeeds" to get the "cache cleared" notification back (off by default).
+
+### 🐛 Fixes
+- **Site data only cookies** - Cookies stored for the parent domain (e.g. `.example.com` while on `www.example.com`) are now cleared too, so logins no longer survive a site-only clear.
+- **Translations** - Error messages use the current "Site data only" option name in every language.
+
+### v4.10 Highlights
 
 ### 🐛 Android Fixes
 - **Fixed cache clearing on Firefox Android** - Avoids an Android-specific `browsingData.settings()` issue and clears the selected data types directly.
 - **Improved Android options page** - Preferences now use the available screen width with larger, touch-friendly controls.
 
 ### 🔔 Notification Behavior
-- **Less noise** - Successful clears are silent; notifications are reserved for failures and warnings.
+- **Less noise** - Successful clears no longer show a notification by default; notifications are reserved for failures and warnings.
 
 ### 🛠️ Error Handling
 - **Visible failures** - Critical cache-clearing API failures now show a user-facing notification instead of only logging to the console.
@@ -76,7 +86,7 @@ Due to Firefox API restrictions, when using "Site data only (cookies/storage)":
 | ⏰ **Time periods** | 15min, 1hour, 24hours, 1week, or all time |
 | 🎨 **Selective clearing** | Cache, cookies, history, localStorage, etc. |
 | 🔄 **Auto-reload** | Reload page after clearing (configurable) |
-| 🔔 **Notifications** | Warns only when clearing fails or needs attention |
+| 🔔 **Feedback** | ✓ badge on success; notifications for failures (success notification optional) |
 | 🌍 **8 languages** | EN, PT-BR, RU, AR, CS, NL, ZH-CN, ZH-TW |
 
 ---
@@ -111,6 +121,7 @@ When you install and click without configuring:
 | Time period | All time | Clears entire cache globally |
 | Auto-reload | Yes | Refreshes page after clearing |
 | Failure notifications | Yes | Warns when clearing cannot complete |
+| Success notification | No | ✓ badge on the icon only; enable in Options for a notification |
 
 ---
 
@@ -126,6 +137,14 @@ git clone https://github.com/TenSoja/clear-cache.git
 2. Click "This Firefox" → "Load Temporary Add-on"
 3. Select `manifest.json`
 
+### Run the Tests
+
+```bash
+cd tests && npm install && npm run lint && npm test
+```
+
+Runs the AMO linter and end-to-end tests in headless Firefox (needs Firefox and geckodriver; see `tests/README.md`).
+
 ### Project Structure
 
 ```
@@ -134,7 +153,8 @@ clear-cache/
 ├── background.js      # Cache clearing logic
 ├── options/           # Settings page
 ├── _locales/          # Translations (8 languages)
-└── icons/             # Extension icons
+├── icons/             # Extension icons
+└── tests/             # Lint + end-to-end tests (not packaged)
 ```
 
 ### Permissions
@@ -144,7 +164,7 @@ clear-cache/
 | `browsingData` | Clear cache and browsing data |
 | `tabs` | Detect current tab for site-specific clearing |
 | `storage` | Save user preferences |
-| `notifications` | Show failure and warning notifications |
+| `notifications` | Show failure and warning notifications (and success, if enabled) |
 | `contextMenus` | Right-click menu options |
 
 ---
