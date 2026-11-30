@@ -1,0 +1,14 @@
+{
+  "name": "clear-cache-tests",
+  "private": true,
+  "description": "Lint e testes de ponta a ponta da extensão em Firefox headless",
+  "type": "module",
+  "scripts": {
+    "lint": "web-ext lint --source-dir .. --ignore-files tests",
+    "test": "node --test --test-concurrency=1 e2e/*.test.mjs"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "4.54.0",
+    "web-ext": "^10.8.0"
+  }
+}
